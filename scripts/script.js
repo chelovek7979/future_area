@@ -150,3 +150,36 @@ document.addEventListener("DOMContentLoaded", function () {
     menu.classList.remove("active");
   });
 });
+
+  // Добавьте этот код в script.js или в каждый файл скриптов
+  function checkAuth() {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      const authButton = document.querySelector('.button a');
+
+      if (currentUser) {
+          authButton.innerHTML = '<p>Личный кабинет</p>';
+          authButton.href = 'LK.html';
+
+          // Добавьте кнопку выхода
+          const logoutBtn = document.createElement('div');
+          logoutBtn.className = 'button';
+          logoutBtn.innerHTML = '<a href="#" id="logoutBtn"><p>Выйти</p></a>';
+          authButton.parentNode.parentNode.appendChild(logoutBtn);
+
+          document.getElementById('logoutBtn').addEventListener('click', function(e) {
+              e.preventDefault();
+              localStorage.removeItem('currentUser');
+              window.location.reload();
+          });
+      }
+  }
+
+  // Проверка авторизации при загрузке страницы
+  document.addEventListener('DOMContentLoaded', function() {
+      // Если пользователь авторизован, меняем кнопку "Вход/регистрация" на "Личный кабинет"
+      const authButton = document.querySelector('.button a');
+      if (window.userDB && window.userDB.currentUser) {
+          authButton.innerHTML = '<p>Личный кабинет</p>';
+          authButton.href = 'LK.html';
+      }
+  });

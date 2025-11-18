@@ -57,5 +57,45 @@ class UserDatabase {
     }
 }
 
+// database.js
+class UserDB {
+    constructor() {
+        this.init();
+    }
+
+    init() {
+        // Инициализируем базу пользователей если её нет
+        if (!localStorage.getItem('users')) {
+            const defaultUsers = [
+                {
+                    email: 'test@example.com',
+                    password: 'password123',
+                    firstName: 'Тест',
+                    lastName: 'Пользователь'
+                }
+            ];
+            localStorage.setItem('users', JSON.stringify(defaultUsers));
+        }
+    }
+
+    loginUser(email, password) {
+        const users = JSON.parse(localStorage.getItem('users'));
+        const user = users.find(u => u.email === email && u.password === password);
+
+        if (user) {
+            return { success: true, user };
+        }
+
+        return { success: false, message: 'Неверный email или пароль' };
+    }
+
+    logoutUser() {
+        // Логика выхода
+    }
+}
+
+window.userDB = new UserDB();
+
+
 // Создаем глобальный экземпляр базы данных
 window.userDB = new UserDatabase();
