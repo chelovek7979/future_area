@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            padding: 20px;
+            color: #000;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 20px auto;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .back-btn {
+            background: #f5f5f5;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 15px;
+            font-size: 14px;
+            color: #000;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: #B9FF66;
+            transform: translateX(-5px);
+        }
+
+        .header h1 {
+            font-weight: 700;
+            font-size: 36px;
+            color: #000;
+            margin-bottom: 10px;
+        }
+
+        .header h1 i {
+            color: #B78BF7;
+            margin-right: 10px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-primary {
+            background: #B9FF66;
+            color: #000;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(185, 255, 102, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(185, 255, 102, 0.5);
+        }
+
+        .profile-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .profile-sidebar {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .profile-content {
+            flex: 2;
+            min-width: 500px;
+        }
+
+        .profile-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #B9FF66;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-name {
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .profile-profession {
+            color: #666;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #B78BF7;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .profile-section {
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: #B78BF7;
+        }
+
+        .edit-link {
+            color: #B78BF7;
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .edit-link:hover {
+            color: #8a2be2;
+            transform: translateX(3px);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .info-item {
+            margin-bottom: 15px;
+        }
+
+        .info-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .skill-tag {
+            background: #f0f8ff;
+            color: #000;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            border: 1px solid #B9FF66;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: #f8f9ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #B78BF7;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background: #B78BF7;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .loading i {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: #B78BF7;
+        }
+
+        .error-message {
+            background: #ffe6e6;
+            color: #d00;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #ff6b6b;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 900px) {
+            .profile-container {
+                flex-direction: column;
+            }
+
+            .profile-sidebar, .profile-content {
+                width: 100%;
+                min-width: unset;
+            }
+
+            .main-container {
+                padding: 25px;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+
+            .header-actions {
+                align-self: stretch;
+                justify-content: space-between;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .profile-stats {
+                flex-wrap: wrap;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="main-container">
+    <div class="header">
+        <h1><i class="fas fa-user-circle"></i> Личный кабинет</h1>
+        <div class="header-actions">
+            <a href="izmenenieLK.html" class="back-btn"><i class="fas fa-edit"></i> Редактировать профиль</a>
+            <button class="btn-primary" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Выйти</button>
+        </div>
+    </div>
+
+    <div id="profile-content">
+        <div class="loading">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Загрузка данных профиля...</p>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Загружаем SQL.js
+        const script = document.createElement('script');
+        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js';
+        script.integrity = 'sha512-OMqo8p3h8X3w5L8NyNp0kK5j2J5GjnRqVPe2Q5H2YFJkZEnxRkO2h6kNPOH70Jd4bXia9QfV2L7wNm3+x6OCTw==';
+        script.crossOrigin = 'anonymous';
+        script.onload = async function() {
+            // Инициализируем SQL.js
+            const SQL = await initSqlJs({
+                locateFile: file => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/${file}`
+            });
+
+            const app = new CabinetApp(SQL);
+            await app.init();
+        };
+        document.head.appendChild(script);
+    });
+
+    class CabinetApp {
+        constructor(SQL) {
+            this.SQL = SQL;
+            this.db = null;
+            this.currentUserEmail = localStorage.getItem('currentUser');
+        }
+
+        async init() {
+            if (!this.currentUserEmail) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            try {
+                await this.loadJSONData();
+                await this.initDatabase();
+                await this.loadUserData();
+                this.setupEventListeners();
+            } catch (error) {
+                this.showError('Ошибка загрузки данных: ' + error.message);
+            }
+        }
+
+        async loadJSONData() {
+            try {
+                const [professionsResponse, locationsResponse] = await Promise.all([
+                    fetch('professions.json'),
+                    fetch('locations.json')
+                ]);
+
+                window.professionsData = await professionsResponse.json();
+                window.locationData = await locationsResponse.json();
+
+                window.professionsData = window.professionsData.professions;
+                window.locationData = window.locationData.countries;
+
+            } catch (error) {
+                console.error('Ошибка загрузки данных:', error);
+                window.professionsData = [];
+                window.locationData = [];
+            }
+        }
+
+        async initDatabase() {
+            // Пытаемся загрузить существующую базу данных из LocalStorage
+            const storedDb = localStorage.getItem('UserProfileDB.db');
+
+            if (storedDb) {
+                const buffer = Uint8Array.from(storedDb.split(',').map(Number)).buffer;
+                this.db = new this.SQL.Database(new Uint8Array(buffer));
+            } else {
+                // Базы нет, перенаправляем на izmenenieLK.html
+                window.location.href = 'index.html';
+            }
+        }
+
+        async loadUserData() {
+            if (!this.db) {
+                throw new Error('База данных не инициализирована');
+            }
+
+            const userData = await this.getUser(this.currentUserEmail);
+
+            if (userData) {
+                this.renderProfile(userData);
+            } else {
+                this.showError('Профиль не найден. Заполните данные в <a href="izmenenieLK.html">форме редактирования</a>.');
+            }
+        }
+
+        async getUser(email) {
+            try {
+                // Получаем основные данные пользователя
+                const userResult = this.db.exec('SELECT * FROM users WHERE email = ?', [email]);
+                if (userResult.length === 0) {
+                    return null; // Пользователь не найден
+                }
+
+                const user = userResult[0].values[0];
+                const columns = userResult[0].columns;
+
+                // Получаем социальные ссылки
+                const socialLinks = [];
+                const socialResult = this.db.exec('SELECT type, url FROM social_links WHERE email = ?', [email]);
+                if (socialResult.length > 0) {
+                    socialResult[0].values.forEach(row => {
+                        socialLinks.push({
+                            type: row[0],
+                            url: row[1]
+                        });
+                    });
+                }
+
+                // Получаем навыки
+                const skills = {};
+                const skillsResult = this.db.exec('SELECT skill_id, value FROM skills WHERE email = ?', [email]);
+                if (skillsResult.length > 0) {
+                    skillsResult[0].values.forEach(row => {
+                        skills[row[0]] = row[1];
+                    });
+                }
+
+                return {
+                    personalInfo: {
+                        lastName: user[columns.indexOf('lastName')],
+                        firstName: user[columns.indexOf('firstName')],
+                        middleName: user[columns.indexOf('middleName')],
+                        sex: user[columns.indexOf('sex')],
+                        phone: user[columns.indexOf('phone')],
+                        email: user[columns.indexOf('email')],
+                        education: user[columns.indexOf('education')],
+                        about: user[columns.indexOf('about')],
+                        foreignLang: Boolean(user[columns.indexOf('foreignLang')])
+                    },
+                    profession: user[columns.indexOf('profession')],
+                    skills: skills,
+                    location: {
+                        country: user[columns.indexOf('country')],
+                        region: user[columns.indexOf('region')],
+                        city: user[columns.indexOf('city')],
+                        address: user[columns.indexOf('address')]
+                    },
+                    birthdate: user[columns.indexOf('birthdate')],
+                    socialLinks: socialLinks,
+                    photo: user[columns.indexOf('photo')]
+                };
+            } catch (error) {
+                console.error('Ошибка получения пользователя:', error);
+                throw error;
+            }
+        }
+
+        renderProfile(userData) {
+            const profileContent = document.getElementById('profile-content');
+
+            // Форматируем дату рождения
+            let birthdateFormatted = 'Не указано';
+            if (userData.birthdate) {
+                const date = new Date(userData.birthdate);
+                birthdateFormatted = date.toLocaleDateString('ru-RU');
+            }
+
+            // Определяем текст для пола
+            const sexText = userData.personalInfo.sex === 'male' ? 'Мужской' :
+                (userData.personalInfo.sex === 'female' ? 'Женский' : 'Не указано');
+
+            // Получаем название профессии
+            let professionName = 'Не указано';
+            if (window.professionsData && userData.profession) {
+                const profession = window.professionsData.find(p => p.id === userData.profession);
+                if (profession) professionName = profession.name;
+            }
+
+            // Получаем названия стран, регионов и городов
+            let countryName = 'Не указано';
+            let regionName = '';
+            let cityName = '';
+
+            if (window.locationData && userData.location.country) {
+                const country = window.locationData.find(c => c.id === userData.location.country);
+                if (country) {
+                    countryName = country.name;
+
+                    if (userData.location.region) {
+                        const region = country.regions.find(r => r.id === userData.location.region);
+                        if (region) {
+                            regionName = region.name;
+
+                            if (userData.location.city) {
+                                const city = region.cities.find(c => c.id === userData.location.city);
+                                if (city) cityName = city.name;
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Создаем элементы для навыков
+            let skillsHtml = '<div class="skills-container">';
+            if (window.professionsData && userData.profession) {
+                const profession = window.professionsData.find(p => p.id === userData.profession);
+                if (profession) {
+                    profession.skills.forEach(skill => {
+                        const value = userData.skills[skill.id] || 0;
+                        skillsHtml += `<div class="skill-tag">${skill.name}: ${value}%</div>`;
+                    });
+                }
+            }
+            skillsHtml += '</div>';
+
+            // Создаем элементы для социальных сетей
+            let socialHtml = '<div class="social-links">';
+            userData.socialLinks.forEach(link => {
+                let iconClass = 'fas fa-link';
+                let networkName = '';
+
+                switch(link.type) {
+                    case 'vk': iconClass = 'fab fa-vk'; networkName = 'VK'; break;
+                    case 'telegram': iconClass = 'fab fa-telegram'; networkName = 'Telegram'; break;
+                    case 'instagram': iconClass = 'fab fa-instagram'; networkName = 'Instagram'; break;
+                    case 'youtube': iconClass = 'fab fa-youtube'; networkName = 'YouTube'; break;
+                    case 'max': iconClass = 'fas fa-maximize'; networkName = 'MAX'; break;
+                    default: iconClass = 'fas fa-link'; networkName = 'Другая';
+                }
+
+                socialHtml += `<a href="${link.url}" target="_blank" class="social-link" title="${networkName}"><i class="${iconClass}"></i></a>`;
+            });
+            socialHtml += '</div>';
+
+            profileContent.innerHTML = `
+                    <div class="profile-container">
+                        <div class="profile-sidebar">
+                            <img src="${userData.photo || 'https://via.placeholder.com/200'}" alt="Фото профиля" class="profile-photo" id="profile-photo">
+                            <h2 class="profile-name">${userData.personalInfo.lastName || ''} ${userData.personalInfo.firstName || ''} ${userData.personalInfo.middleName || ''}</h2>
+                            <p class="profile-profession">${professionName}</p>
+
+                            <div class="profile-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">${userData.socialLinks.length}</div>
+                                    <div class="stat-label">Соцсети</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">${Object.keys(userData.skills).length}</div>
+                                    <div class="stat-label">Навыки</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">${userData.personalInfo.foreignLang ? 'Да' : 'Нет'}</div>
+                                    <div class="stat-label">Иностранный язык</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-content">
+                            <div class="profile-section">
+                                <div class="section-header">
+                                    <h3 class="section-title"><i class="fas fa-info-circle"></i> Основная информация</h3>
+                                    <a href="izmenenieLK.html" class="edit-link">Редактировать <i class="fas fa-edit"></i></a>
+                                </div>
+                                <div class="info-grid">
+                                    <div class="info-item">
+                                        <div class="info-label">Пол</div>
+                                        <div class="info-value">${sexText}</div>
+                                    </div>
+                                    <div class="info-item">
+                                        <div class="info-label">Дата рождения</div>
+                                        <div class="info-value">${birthdateFormatted}</div>
+                                    </div>
+                                    <div class="info-item">
+                                        <div class="info-label">Образование</div>
+                                        <div class="info-value">${userData.personalInfo.education || 'Не указано'}</div>
+                                    </div>
+                                    <div class="info-item">
+                                        <div class="info-label">Иностранный язык</div>
+                                        <div class="info-value">${userData.personalInfo.foreignLang ? 'Знаю' : 'Не знаю'}</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="profile-section">
+                                <div class="section-header">
+                                    <h3 class="section-title"><i class="fas fa-briefcase"></i> Профессиональная информация</h3>
+                                    <a href="izmenenieLK.html" class="edit-link">Редактировать <i class="fas fa-edit"></i></a>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Профессия</div>
+                                    <div class="info-value">${professionName}</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Навыки</div>
+                                    ${skillsHtml}
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">О себе</div>
+                                    <div class="info-value">${userData.personalInfo.about || 'Не указано'}</div>
+                                </div>
+                            </div>
+
+                            <div class="profile-section">
+                                <div class="section-header">
+                                    <h3 class="section-title"><i class="fas fa-map-marker-alt"></i> Местоположение</h3>
+                                    <a href="izmenenieLK.html" class="edit-link">Редактировать <i class="fas fa-edit"></i></a>
+                                </div>
+                                <div class="info-grid">
+                                    <div class="info-item">
+                                        <div class="info-label">Страна</div>
+                                        <div class="info-value">${countryName}</div>
+                                    </div>
+                                    ${regionName ? `
+                                    <div class="info-item">
+                                        <div class="info-label">Регион</div>
+                                        <div class="info-value">${regionName}</div>
+                                    </div>
+                                    ` : ''}
+                                    ${cityName ? `
+                                    <div class="info-item">
+                                        <div class="info-label">Город</div>
+                                        <div class="info-value">${cityName}</div>
+                                    </div>
+                                    ` : ''}
+                                    <div class="info-item">
+                                        <div class="info-label">Адрес</div>
+                                        <div class="info-value">${userData.location.address || 'Не указано'}</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="profile-section">
+                                <div class="section-header">
+                                    <h3 class="section-title"><i class="fas fa-phone-alt"></i> Контакты</h3>
+                                    <a href="izmenenieLK.html" class="edit-link">Редактировать <i class="fas fa-edit"></i></a>
+                                </div>
+                                <div class="info-grid">
+                                    <div class="info-item">
+                                        <div class="info-label">Телефон</div>
+                                        <div class="info-value">${userData.personalInfo.phone || 'Не указано'}</div>
+                                    </div>
+                                    <div class="info-item">
+                                        <div class="info-label">Email</div>
+                                        <div class="info-value">${userData.personalInfo.email || 'Не указано'}</div>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Социальные сети</div>
+                                    ${socialHtml}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+        }
+
+        showError(message) {
+            const profileContent = document.getElementById('profile-content');
+            profileContent.innerHTML = `
+                    <div class="error-message">
+                        <p><i class="fas fa-exclamation-circle"></i> ${message}</p>
+                    </div>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <a href="izmenenieLK.html" class="btn-primary">Заполнить профиль</a>
+                    </div>
+                `;
+        }
+
+        setupEventListeners() {
+            document.getElementById('logout-btn').addEventListener('click', () => {
+                if (confirm('Вы уверены, что хотите выйти?')) {
+                    localStorage.removeItem('currentUser');
+                    window.location.href = 'index.html';
+                }
+            });
+        }
+    }
+</script>
+</body>
+</html>

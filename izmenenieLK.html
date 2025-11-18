@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль пользователя</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="main-container">
+    <div class="header">
+        <button class="back-btn" id="back-button">
+            <i class="fas fa-arrow-left"></i> Назад
+        </button>
+        <h1><i class="fas fa-user-circle"></i> Мой профиль</h1>
+        <p>Заполните информацию о себе</p>
+    </div>
+
+    <div class="container">
+        <form class="form-section" id="user-data-form">
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> Фамилия *</label>
+                <input type="text" class="input-green" placeholder="Введите вашу фамилию" required id="lastname">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> Имя *</label>
+                <input type="text" class="input-green" placeholder="Введите ваше имя" required id="firstname">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> Отчество *</label>
+                <input type="text" class="input-green" placeholder="Введите ваше отчество" required id="middlename">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-envelope"></i> Email (логин) *</label>
+                <input type="email" class="input-green" placeholder="example@mail.com" required id="email">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-lock"></i> Пароль *</label>
+                <input type="password" class="input-green" placeholder="Введите пароль" required id="password">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-venus-mars"></i> Укажите пол *</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="sex" class="custom-radio" value="male" required>
+                        <span class="radio-custom"></span>
+                        Мужской
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="sex" class="custom-radio" value="female">
+                        <span class="radio-custom"></span>
+                        Женский
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-phone"></i> Номер телефона *</label>
+                <input type="tel" class="input-green" placeholder="+7 (000) 000-00-00" required pattern="\+7\s?[\(]{0,1}[0-9]{3}[\)]{0,1}\s?\d{3}[-]{0,1}\d{2}[-]{0,1}\d{2}" id="phone">
+                <span class="input-hint">Формат: +7 (XXX) XXX-XX-XX</span>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-graduation-cap"></i> Образование</label>
+                <input type="text" class="input-gray" placeholder="Укажите ваше образование" id="education">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-heart"></i> О себе</label>
+                <textarea class="input-gray" placeholder="Расскажите о своих увлечениях, хобби и интересах" rows="3" id="about"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label class="checkbox-option">
+                    <input type="checkbox" class="custom-checkbox" id="foreign-lang">
+                    <span class="checkmark"></span>
+                    <i class="fas fa-language"></i> Знание иностранного языка
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-share-alt"></i> Ссылки на социальные сети</label>
+                <div class="social-input-group">
+                    <div class="social-select-wrapper">
+                        <select class="social-select">
+                            <option value="max" data-icon="M">MAX</option>
+                            <option value="vk" data-icon="&#xf189;" class="fab">VK</option>
+                            <option value="telegram" data-icon="&#xf2c6;" class="fab">Telegram</option>
+                            <option value="instagram" data-icon="&#xf16d;" class="fab">Instagram</option>
+                            <option value="youtube" data-icon="&#xf167;" class="fab">YouTube</option>
+                            <option value="other" data-icon="&#xf0c1;" class="fas">Другая</option>
+                        </select>
+                        <div class="social-icon">M</div>
+                    </div>
+                    <input type="text" class="input-gray" placeholder="https://...">
+                    <button type="button" class="btn-plus"><i class="fas fa-plus"></i></button>
+                </div>
+                <div id="additional-social-links"></div>
+            </div>
+
+            <p class="note">
+                <i class="fas fa-info-circle"></i> Поля, отмеченные звездочкой (*), обязательны для заполнения
+            </p>
+        </form>
+
+        <div class="upload-section">
+            <div class="photo-upload" id="photo-upload-area">
+                <div class="upload-content">
+                    <div class="upload-icon"><i class="fas fa-camera"></i></div>
+                    <div class="upload-text">Загрузите ваше фото</div>
+                    <div class="upload-subtext">PNG, JPG до 5MB</div>
+                </div>
+                <input type="file" accept="image/*" id="photo-upload-input">
+            </div>
+
+            <div class="additional-info">
+                <h3><i class="fas fa-info-circle"></i> Дополнительная информация</h3>
+                <p>Заполнение этих полей поможет нам лучше узнать вас и предложить более персонализированный сервис.</p>
+
+                <div class="form-group">
+                    <label><i class="fas fa-birthday-cake"></i> Дата рождения</label>
+                    <input type="date" class="input-gray" id="birthdate">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-briefcase"></i> Профессия</label>
+                    <select class="input-gray" id="profession-select">
+                        <option value="">Выберите профессию</option>
+                        <!-- Options will be populated from JSON -->
+                    </select>
+                </div>
+
+                <div class="form-group" id="skills-container">
+                    <label><i class="fas fa-star"></i> Навыки</label>
+                    <div id="dynamic-skills">
+                        <!-- Skills will be populated based on profession -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="location-card">
+                <h3><i class="fas fa-map-marker-alt"></i> Местоположение</h3>
+
+                <div class="form-group">
+                    <label>Страна</label>
+                    <div class="select-wrapper">
+                        <select id="country-select">
+                            <option value="">Выберите страну</option>
+                            <option value="russia">Россия</option>
+                            <option value="brazil">Бразилия</option>
+                            <option value="india">Индия</option>
+                            <option value="china">Китай</option>
+                            <option value="south-africa">Южная Африка</option>
+                            <option value="kazakhstan">Казахстан</option>
+                            <option value="belarus">Беларусь</option>
+                            <option value="other">Другая страна</option>
+                        </select>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+
+                <div id="region-container" class="hidden">
+                    <div class="form-group">
+                        <label>Регион</label>
+                        <div class="select-wrapper">
+                            <select id="region-select">
+                                <option value="">Выберите регион</option>
+                            </select>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="city-container" class="hidden">
+                    <div class="form-group">
+                        <label>Город</label>
+                        <div class="select-wrapper">
+                            <select id="city-select">
+                                <option value="">Выберите город</option>
+                            </select>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-home"></i> Адрес</label>
+                    <input type="text" class="input-gray" placeholder="Введите ваш адрес" id="address-input">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="action-buttons">
+        <button class="btn-secondary" id="cancel-button"><i class="fas fa-times"></i> Отмена</button>
+        <button class="btn-primary" id="save-button"><i class="fas fa-save"></i> Сохранить изменения</button>
+    </div>
+</div>
+
+<!-- Модальное окно редактирования фото -->
+<div class="modal" id="crop-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-crop-alt"></i> Редактирование фото</h3>
+            <button class="modal-close" id="close-crop-modal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="crop-container">
+                <img id="crop-image" src="" alt="Изображение для обрезки">
+            </div>
+            <div class="crop-controls">
+                <button class="btn-rotate" id="rotate-left"><i class="fas fa-undo"></i></button>
+                <button class="btn-rotate" id="rotate-right"><i class="fas fa-redo"></i></button>
+                <button class="btn-crop-confirm" id="crop-confirm"><i class="fas fa-check"></i> Применить</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+<script src="scripts.js"></script>
+</body>
+</html>
